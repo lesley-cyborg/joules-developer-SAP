@@ -1,0 +1,151 @@
+# =============================================================================
+# Barton Industrial Supply — Customer Billing Review Agent
+# .gitignore
+# =============================================================================
+
+
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env/
+.python-version
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+
+# Type checkers
+.mypy_cache/
+.pyright/
+.pytype/
+.dmypy.json
+dmypy.json
+
+# =============================================================================
+# Environment & Secrets — NEVER commit credentials
+# =============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.p12
+secrets/
+credentials/
+
+# =============================================================================
+# Test & Coverage
+# =============================================================================
+.pytest_cache/
+.coverage
+coverage.json
+coverage.xml
+htmlcov/
+*.lcov
+test-results/
+junit*.xml
+report.json
+
+# =============================================================================
+# SAP / IBD build artefacts
+# =============================================================================
+.build/
+.build.json
+*.build.json
+
+# =============================================================================
+# Node / npm (if any tooling is added later)
+# =============================================================================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+.npm/
+
+# =============================================================================
+# IDEs & Editors
+# =============================================================================
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# JetBrains (IntelliJ, PyCharm, WebStorm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# =============================================================================
+# Operating System
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+
+# =============================================================================
+# Logs
+# =============================================================================
+*.log
+logs/
+*.log.*
+
+# =============================================================================
+# Temporary files
+# =============================================================================
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+tmp/
+temp/

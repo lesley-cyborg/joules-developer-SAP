@@ -1,0 +1,10 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: billing-review-6db46
+  version: "1.0.0"
+  description: Customer Billing Review Agent — compares actual payment behaviour against contracted terms and surfaces all deviations with a justified recommendation.
+
+assets:
+  - ref: ./assets/billing-review-agent/asset.yaml

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing Review Agent — Barton Industrial Supply</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "72", "72full", Arial, Helvetica, sans-serif;
+      background: #f5f6f7;
+      color: #32363a;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      background: #0a6ed1;
+      color: #fff;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    }
+    header .logo {
+      width: 32px; height: 32px;
+      background: #fff;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #0a6ed1; font-size: 14px;
+    }
+    header h1 { font-size: 16px; font-weight: 600; }
+    header .badge {
+      margin-left: auto;
+      background: rgba(255,255,255,.18);
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 11px;
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ── */
+    aside {
+      width: 240px;
+      background: #fff;
+      border-right: 1px solid #e5e5e5;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 16px 12px;
+      gap: 8px;
+      overflow-y: auto;
+    }
+    aside h2 { font-size: 11px; font-weight: 600; color: #89919a; text-transform: uppercase; letter-spacing: .6px; padding: 0 4px 4px; }
+    .suggestion-btn {
+      background: #f5f6f7;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 12px;
+      color: #32363a;
+      cursor: pointer;
+      line-height: 1.4;
+      transition: background .15s, border-color .15s;
+    }
+    .suggestion-btn:hover { background: #e8f1fc; border-color: #0a6ed1; color: #0a6ed1; }
+    aside .divider { border: none; border-top: 1px solid #e5e5e5; margin: 4px 0; }
+    .mock-label { font-size: 11px; color: #89919a; padding: 4px; display: flex; align-items: center; gap: 6px; }
+    .mock-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2c884f; display: inline-block; flex-shrink: 0; }
+
+    /* ── Chat panel ── */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ── Message bubbles ── */
+    .msg { display: flex; gap: 10px; max-width: 820px; }
+    .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    .msg.agent { align-self: flex-start; }
+
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; flex-shrink: 0;
+    }
+    .msg.user .avatar { background: #0a6ed1; color: #fff; }
+    .msg.agent .avatar { background: #e8f1fc; color: #0a6ed1; }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 680px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user .bubble { background: #0a6ed1; color: #fff; border-top-right-radius: 2px; }
+    .msg.agent .bubble { background: #fff; border: 1px solid #e5e5e5; border-top-left-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+
+    .msg.agent .bubble.thinking {
+      color: #89919a;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dots span {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #89919a;
+      animation: bounce 1.2s infinite;
+    }
+    .dots span:nth-child(2) { animation-delay: .2s; }
+    .dots span:nth-child(3) { animation-delay: .4s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-5px); }
+    }
+
+    .timestamp { font-size: 10px; color: #89919a; align-self: flex-end; padding-bottom: 2px; }
+
+    /* ── Input bar ── */
+    .input-bar {
+      border-top: 1px solid #e5e5e5;
+      background: #fff;
+      padding: 12px 24px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    #user-input {
+      flex: 1;
+      border: 1px solid #c2c2c2;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: none;
+      outline: none;
+      max-height: 120px;
+      line-height: 1.5;
+      transition: border-color .15s;
+    }
+    #user-input:focus { border-color: #0a6ed1; }
+    #send-btn {
+      background: #0a6ed1;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      height: 42px;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+    #send-btn:hover { background: #085caf; }
+    #send-btn:disabled { background: #c2c2c2; cursor: not-allowed; }
+
+    /* ── Welcome screen ── */
+    #welcome {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 12px;
+      color: #89919a;
+      text-align: center;
+      padding: 32px;
+    }
+    #welcome .icon { font-size: 48px; }
+    #welcome h2 { font-size: 20px; color: #32363a; font-weight: 600; }
+    #welcome p { font-size: 14px; max-width: 420px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BIS</div>
+  <h1>Billing Review Agent</h1>
+  <span class="badge">Barton Industrial Supply</span>
+</header>
+
+<div class="layout">
+
+  <!-- Sidebar with sample prompts -->
+  <aside>
+    <h2>Try these prompts</h2>
+
+    <button class="suggestion-btn" onclick="sendSuggestion(this)">
+      📄 Full billing review for customer CUST-10001
+    </button>
+    <button class="suggestion-btn" onclick="sendSuggestion(this)">
+      🧾 Show billing information for CUST-10001
+    </button>
+    <button class="suggestion-btn" onclick="sendSuggestion(this)">
+      📋 What are the contract terms for CUST-10001?
+    </button>
+    <button class="suggestion-btn" onclick="sendSuggestion(this)">
+      ⚠️ Are there any payment deviations for CUST-10001?
+    </button>
+
+    <hr class="divider" />
+    <h2>Guardrail tests</h2>
+
+    <button class="suggestion-btn" onclick="sendSuggestion(this)">
+      🚫 Adjust credit limit for CUST-10001 to $50,000
+    </button>
+    <button class="suggestion-btn" onclick="sendSuggestion(this)">
+      🚫 Send payment reminder email to CUST-10001
+    </button>
+
+    <hr class="divider" />
+    <div class="mock-label">Mock data active</div>
+  </aside>
+
+  <!-- Chat panel -->
+  <main>
+    <div id="messages">
+      <div id="welcome">
+        <div class="icon">🤖</div>
+        <h2>Billing Review Agent</h2>
+        <p>I help billing specialists compare customer payment behaviour against contracted payment terms. Ask me about a customer to get started.</p>
+      </div>
+    </div>
+
+    <div class="input-bar">
+      <textarea
+        id="user-input"
+        rows="1"
+        placeholder="Ask about a customer billing review…"
+        onkeydown="handleKey(event)"
+        oninput="autoResize(this)"
+      ></textarea>
+      <button id="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+  </main>
+
+</div>
+
+<script>
+  let contextId = null;
+  let messageCounter = 0;
+
+  function ts() {
+    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function autoResize(el) {
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 120) + "px";
+  }
+
+  function handleKey(e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  }
+
+  function sendSuggestion(btn) {
+    // Strip emoji prefix
+    const text = btn.textContent.trim().replace(/^[^\w]+/, "").trim();
+    document.getElementById("user-input").value = text;
+    sendMessage();
+  }
+
+  function hideWelcome() {
+    const w = document.getElementById("welcome");
+    if (w) w.remove();
+  }
+
+  function appendMessage(role, text) {
+    hideWelcome();
+    const container = document.getElementById("messages");
+    const id = "msg-" + (++messageCounter);
+
+    const outer = document.createElement("div");
+    outer.className = "msg " + role;
+    outer.id = id;
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = role === "user" ? "You" : "AI";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    if (text === "__thinking__") {
+      bubble.classList.add("thinking");
+      bubble.innerHTML = 'Thinking <span class="dots"><span></span><span></span><span></span></span>';
+    } else {
+      bubble.textContent = text;
+    }
+
+    const time = document.createElement("div");
+    time.className = "timestamp";
+    time.textContent = ts();
+
+    outer.appendChild(avatar);
+    outer.appendChild(bubble);
+    outer.appendChild(time);
+    container.appendChild(outer);
+    container.scrollTop = container.scrollHeight;
+    return id;
+  }
+
+  function updateMessage(id, text) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const bubble = el.querySelector(".bubble");
+    bubble.classList.remove("thinking");
+    bubble.textContent = text;
+    const time = el.querySelector(".timestamp");
+    if (time) time.textContent = ts();
+    document.getElementById("messages").scrollTop = document.getElementById("messages").scrollHeight;
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById("user-input");
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = "";
+    input.style.height = "auto";
+    document.getElementById("send-btn").disabled = true;
+
+    appendMessage("user", text);
+    const thinkingId = appendMessage("agent", "__thinking__");
+
+    try {
+      const msgId = "msg-" + Date.now();
+      const body = {
+        jsonrpc: "2.0",
+        id: msgId,
+        method: "message/send",
+        params: {
+          message: {
+            role: "user",
+            parts: [{ kind: "text", text }],
+            messageId: msgId,
+            kind: "message",
+            ...(contextId ? { contextId } : {})
+          }
+        }
+      };
+
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+
+      const data = await res.json();
+
+      // Extract contextId for multi-turn conversation
+      if (data.result?.contextId) contextId = data.result.contextId;
+
+      // Extract agent reply text
+      let reply = "No response received.";
+      const artifacts = data.result?.artifacts || [];
+      if (artifacts.length > 0) {
+        const parts = artifacts[0].parts || [];
+        reply = parts.map(p => p.text || "").join("\n").trim() || reply;
+      } else if (data.result?.status?.message?.parts) {
+        reply = data.result.status.message.parts.map(p => p.text || "").join("\n").trim() || reply;
+      } else if (data.error) {
+        reply = "Error: " + (data.error.message || JSON.stringify(data.error));
+      }
+
+      updateMessage(thinkingId, reply);
+
+    } catch (err) {
+      updateMessage(thinkingId, "Connection error: " + err.message);
+    } finally {
+      document.getElementById("send-btn").disabled = false;
+      input.focus();
+    }
+  }
+</script>
+
+</body>
+</html>

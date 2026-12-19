@@ -1,0 +1,556 @@
+{
+  "servers": {
+    "sap-s4-ce-billingdocument-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "MCP server exposing SAP S/4HANA Billing Document read operations.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service with optional filtering to reduce token consumption.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "Filter metadata by entity type or property name"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "metadata": {
+              "entitySets": ["BillingDocument", "BillingDocumentItem", "BillingDocumentItemPartner", "BillingDocumentPartner"],
+              "namespace": "API_BILLING_DOCUMENT_SRV"
+            }
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {"type": "array", "description": "List of batch requests"}
+            },
+            "required": ["requests"]
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_billingdocument_for_sap_self": {
+          "description": "Retrieve a list of entities from the BillingDocument collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"},
+              "select": {"type": "string", "description": "Comma-separated list of properties to return"},
+              "orderby": {"type": "string", "description": "Sort order"},
+              "top": {"type": "integer", "description": "Maximum number of results (max 100)"},
+              "skip": {"type": "integer", "description": "Number of results to skip"},
+              "expand": {"type": "string", "description": "Related entities to expand"},
+              "count": {"type": "boolean", "description": "Include total count"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000001001",
+                "BillingDocumentDate": "/Date(1704067200000)/",
+                "BillingDocumentType": "F2",
+                "SDDocumentCategory": "M",
+                "CreationDate": "/Date(1704067200000)/",
+                "SoldToParty": "CUST-10001",
+                "PayerParty": "CUST-10001",
+                "PaymentTerms": "ZN45",
+                "NetPaymentDays": "45",
+                "TotalNetAmount": "12500.00",
+                "TransactionCurrency": "USD",
+                "OverallBillingStatus": "C",
+                "PaymentStatus": "A",
+                "DueDate": "/Date(1707782400000)/",
+                "ClearingDate": "/Date(1708214400000)/"
+              },
+              {
+                "BillingDocument": "9000001002",
+                "BillingDocumentDate": "/Date(1706745600000)/",
+                "BillingDocumentType": "F2",
+                "SDDocumentCategory": "M",
+                "CreationDate": "/Date(1706745600000)/",
+                "SoldToParty": "CUST-10001",
+                "PayerParty": "CUST-10001",
+                "PaymentTerms": "ZN45",
+                "NetPaymentDays": "45",
+                "TotalNetAmount": "8750.00",
+                "TransactionCurrency": "USD",
+                "OverallBillingStatus": "C",
+                "PaymentStatus": "A",
+                "DueDate": "/Date(1710288000000)/",
+                "ClearingDate": "/Date(1710374400000)/"
+              }
+            ]
+          }
+        },
+        "get_billingdocument_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the BillingDocument collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {"type": "string", "description": "Billing document number"},
+              "select": {"type": "string", "description": "Comma-separated list of properties to return"},
+              "expand": {"type": "string", "description": "Related entities to expand"}
+            },
+            "required": ["BillingDocument"]
+          },
+          "mock_response": {
+            "BillingDocument": "9000001001",
+            "BillingDocumentDate": "/Date(1704067200000)/",
+            "BillingDocumentType": "F2",
+            "SDDocumentCategory": "M",
+            "CreationDate": "/Date(1704067200000)/",
+            "SoldToParty": "CUST-10001",
+            "PayerParty": "CUST-10001",
+            "PaymentTerms": "ZN45",
+            "NetPaymentDays": "45",
+            "TotalNetAmount": "12500.00",
+            "TransactionCurrency": "USD",
+            "OverallBillingStatus": "C",
+            "PaymentStatus": "A",
+            "DueDate": "/Date(1707782400000)/",
+            "ClearingDate": "/Date(1708214400000)/"
+          }
+        },
+        "count_billingdocument_for_sap_self": {
+          "description": "Get the total count of entities in the BillingDocument collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "count": 2
+          }
+        },
+        "list_billingdocumentitem_for_sap_self": {
+          "description": "Retrieve a list of entities from the BillingDocumentItem collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"},
+              "select": {"type": "string", "description": "Comma-separated list of properties to return"},
+              "top": {"type": "integer", "description": "Maximum number of results (max 100)"},
+              "skip": {"type": "integer", "description": "Number of results to skip"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000001001",
+                "BillingDocumentItem": "10",
+                "Material": "MAT-001",
+                "BillingDocumentItemText": "Industrial Supply Item A",
+                "BillingQuantity": "50.000",
+                "BillingQuantityUnit": "EA",
+                "NetAmount": "12500.00",
+                "TransactionCurrency": "USD",
+                "PaymentTerms": "ZN45"
+              }
+            ]
+          }
+        },
+        "get_billingdocumentitem_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the BillingDocumentItem collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {"type": "string", "description": "Billing document number"},
+              "BillingDocumentItem": {"type": "string", "description": "Billing document item number"}
+            },
+            "required": ["BillingDocument", "BillingDocumentItem"]
+          },
+          "mock_response": {
+            "BillingDocument": "9000001001",
+            "BillingDocumentItem": "10",
+            "Material": "MAT-001",
+            "BillingDocumentItemText": "Industrial Supply Item A",
+            "BillingQuantity": "50.000",
+            "BillingQuantityUnit": "EA",
+            "NetAmount": "12500.00",
+            "TransactionCurrency": "USD",
+            "PaymentTerms": "ZN45"
+          }
+        },
+        "count_billingdocumentitem_for_sap_self": {
+          "description": "Get the total count of entities in the BillingDocumentItem collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "count": 1
+          }
+        },
+        "list_billingdocumentitempartner_for_sap_self": {
+          "description": "Retrieve a list of entities from the BillingDocumentItemPartner collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"},
+              "select": {"type": "string", "description": "Properties to return"},
+              "top": {"type": "integer", "description": "Maximum number of results (max 100)"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000001001",
+                "BillingDocumentItem": "10",
+                "PartnerFunction": "AG",
+                "Customer": "CUST-10001",
+                "ContactPerson": ""
+              }
+            ]
+          }
+        },
+        "get_billingdocumentitempartner_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the BillingDocumentItemPartner collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {"type": "string", "description": "Billing document number"},
+              "BillingDocumentItem": {"type": "string", "description": "Billing document item number"},
+              "PartnerFunction": {"type": "string", "description": "Partner function code"}
+            },
+            "required": ["BillingDocument", "BillingDocumentItem", "PartnerFunction"]
+          },
+          "mock_response": {
+            "BillingDocument": "9000001001",
+            "BillingDocumentItem": "10",
+            "PartnerFunction": "AG",
+            "Customer": "CUST-10001",
+            "ContactPerson": ""
+          }
+        },
+        "count_billingdocumentitempartner_for_sap_self": {
+          "description": "Get the total count of entities in the BillingDocumentItemPartner collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "count": 1
+          }
+        },
+        "list_billingdocumentpartner_for_sap_self": {
+          "description": "Retrieve a list of entities from the BillingDocumentPartner collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"},
+              "top": {"type": "integer", "description": "Maximum number of results (max 100)"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000001001",
+                "PartnerFunction": "AG",
+                "Customer": "CUST-10001",
+                "Supplier": ""
+              }
+            ]
+          }
+        },
+        "get_billingdocumentpartner_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the BillingDocumentPartner collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "BillingDocument": {"type": "string", "description": "Billing document number"},
+              "PartnerFunction": {"type": "string", "description": "Partner function code"}
+            },
+            "required": ["BillingDocument", "PartnerFunction"]
+          },
+          "mock_response": {
+            "BillingDocument": "9000001001",
+            "PartnerFunction": "AG",
+            "Customer": "CUST-10001",
+            "Supplier": ""
+          }
+        },
+        "count_billingdocumentpartner_for_sap_self": {
+          "description": "Get the total count of entities in the BillingDocumentPartner collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "count": 1
+          }
+        }
+      }
+    },
+    "sap-s4-contractaccount-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "MCP server exposing SAP S/4HANA Contract Account read operations.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service with optional filtering to reduce token consumption.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "Filter metadata by entity type or property name"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "metadata": {
+              "entitySets": ["ContractAccount", "ContractAccountPartner"],
+              "namespace": "API_CONTRACT_ACCOUNT_SRV"
+            }
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {"type": "array", "description": "List of batch requests"}
+            },
+            "required": ["requests"]
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_contractaccount_for_sap_self": {
+          "description": "Retrieve a list of entities from the ContractAccount collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"},
+              "select": {"type": "string", "description": "Comma-separated list of properties to return"},
+              "top": {"type": "integer", "description": "Maximum number of results (max 100)"},
+              "skip": {"type": "integer", "description": "Number of results to skip"},
+              "expand": {"type": "string", "description": "Related entities to expand"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ContractAccount": "CA-10001",
+                "BusinessPartner": "CUST-10001",
+                "ContractAccountName": "Acme Corp Contract Account",
+                "ContractAccountCategory": "01",
+                "PaymentCondition": "ZN30",
+                "PaymentConditionText": "Net 30 Days",
+                "NetDueDays": "30",
+                "CashDiscountDays1": "10",
+                "CashDiscountPercent1": "2.000",
+                "Currency": "USD",
+                "ValidityStartDate": "/Date(1672531200000)/",
+                "ValidityEndDate": "/Date(9999999999000)/"
+              }
+            ]
+          }
+        },
+        "get_contractaccount_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the ContractAccount collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {"type": "string", "description": "Contract account number"},
+              "select": {"type": "string", "description": "Comma-separated list of properties to return"},
+              "expand": {"type": "string", "description": "Related entities to expand"}
+            },
+            "required": ["ContractAccount"]
+          },
+          "mock_response": {
+            "ContractAccount": "CA-10001",
+            "BusinessPartner": "CUST-10001",
+            "ContractAccountName": "Acme Corp Contract Account",
+            "ContractAccountCategory": "01",
+            "PaymentCondition": "ZN30",
+            "PaymentConditionText": "Net 30 Days",
+            "NetDueDays": "30",
+            "CashDiscountDays1": "10",
+            "CashDiscountPercent1": "2.000",
+            "Currency": "USD",
+            "ValidityStartDate": "/Date(1672531200000)/",
+            "ValidityEndDate": "/Date(9999999999000)/"
+          }
+        },
+        "count_contractaccount_for_sap_self": {
+          "description": "Get the total count of entities in the ContractAccount collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "count": 1
+          }
+        },
+        "list_contractaccountpartner_for_sap_self": {
+          "description": "Retrieve a list of entities from the ContractAccountPartner collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"},
+              "top": {"type": "integer", "description": "Maximum number of results (max 100)"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ContractAccount": "CA-10001",
+                "PartnerFunction": "AG",
+                "BusinessPartner": "CUST-10001",
+                "BusinessPartnerName": "Acme Corp"
+              }
+            ]
+          }
+        },
+        "get_contractaccountpartner_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the ContractAccountPartner collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {"type": "string", "description": "Contract account number"},
+              "PartnerFunction": {"type": "string", "description": "Partner function code"}
+            },
+            "required": ["ContractAccount", "PartnerFunction"]
+          },
+          "mock_response": {
+            "ContractAccount": "CA-10001",
+            "PartnerFunction": "AG",
+            "BusinessPartner": "CUST-10001",
+            "BusinessPartnerName": "Acme Corp"
+          }
+        },
+        "count_contractaccountpartner_for_sap_self": {
+          "description": "Get the total count of entities in the ContractAccountPartner collection.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData $filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "count": 1
+          }
+        },
+        "list_contractaccount__contractaccountpartner_for_sap_self": {
+          "description": "Retrieve ContractAccountPartner entities related to a ContractAccount.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {"type": "string", "description": "Contract account number"},
+              "top": {"type": "integer", "description": "Maximum number of results (max 100)"}
+            },
+            "required": ["ContractAccount"]
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ContractAccount": "CA-10001",
+                "PartnerFunction": "AG",
+                "BusinessPartner": "CUST-10001",
+                "BusinessPartnerName": "Acme Corp"
+              }
+            ]
+          }
+        },
+        "get_contractaccount__contractaccountpartner_for_sap_self": {
+          "description": "Retrieve a single ContractAccountPartner by navigation from ContractAccount.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {"type": "string", "description": "Contract account number"},
+              "PartnerFunction": {"type": "string", "description": "Partner function code"}
+            },
+            "required": ["ContractAccount", "PartnerFunction"]
+          },
+          "mock_response": {
+            "ContractAccount": "CA-10001",
+            "PartnerFunction": "AG",
+            "BusinessPartner": "CUST-10001",
+            "BusinessPartnerName": "Acme Corp"
+          }
+        },
+        "count_contractaccount__contractaccountpartner_for_sap_self": {
+          "description": "Get the total count of ContractAccountPartner entities related to a ContractAccount.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {"type": "string", "description": "Contract account number"}
+            },
+            "required": ["ContractAccount"]
+          },
+          "mock_response": {
+            "count": 1
+          }
+        },
+        "get__contractaccount_in_contractaccountpartner_for_sap_self": {
+          "description": "Retrieve the parent ContractAccount for a given ContractAccountPartner.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {"type": "string", "description": "Contract account number"},
+              "PartnerFunction": {"type": "string", "description": "Partner function code"}
+            },
+            "required": ["ContractAccount", "PartnerFunction"]
+          },
+          "mock_response": {
+            "ContractAccount": "CA-10001",
+            "BusinessPartner": "CUST-10001",
+            "ContractAccountName": "Acme Corp Contract Account",
+            "PaymentCondition": "ZN30",
+            "NetDueDays": "30"
+          }
+        },
+        "function_retrieveaccountbalance_on_sap_self_contractaccounttype": {
+          "description": "Retrieve the account balance for a contract account.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ContractAccount": {"type": "string", "description": "Contract account number"}
+            },
+            "required": ["ContractAccount"]
+          },
+          "mock_response": {
+            "ContractAccount": "CA-10001",
+            "OpenItemsAmount": "12500.00",
+            "Currency": "USD",
+            "OverdueAmount": "0.00"
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "billing-review-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 2,
+    "total_tools": 27,
+    "generated_from": ["translation.json"],
+    "generation_date": "2026-12-18"
+  }
+}
